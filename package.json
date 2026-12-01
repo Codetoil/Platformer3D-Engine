@@ -13,7 +13,8 @@
     "url": "https://github.com/Codetoil/Platformer3D-Engine.git"
   },
   "dependencies": {
-    "litlaunch-library-api": "0.2.7-tweak.6"
+    "litlaunch-library-api": "0.2.7-tweak.6",
+    "@codetoil/unofficial-parry3d-bindings": "0.1.1"
   },
   "devDependencies": {
     "typescript": "7.0.2",
