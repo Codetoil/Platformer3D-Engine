@@ -111,7 +111,7 @@ export class WorldClient extends World {
         this._isWorldLoaded = true;
     }
 
-    public preformTick() {
+    public override preformTick(): void {
         this._player.preformTick(() => (((a: number | undefined): number => {
                 if (a != undefined)
                     return a;

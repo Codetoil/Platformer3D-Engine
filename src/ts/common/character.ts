@@ -49,9 +49,11 @@ export class Character {
     protected _characterMaximumVerticalSpeed: number = 50.0;
     protected _characterVerticalJumpVelocity: number = 28.0;
     protected _characterGroundFriction: number = 0.7;
-    protected _characterWallSlideGravitationalAcceleration: number = -0.83333;
-    protected _characterGravitionalAccelerationUponHoldingJump: number = -0.9;
-    protected _characterNormalGravititationalAcceleration: number = -1.0;
+    // Accelerations in m/s^2. These match the original per-tick values (-1.667, -1.8, -2.0 m/s per tick)
+    // at the 60 Hz tick rate the engine was tuned for.
+    protected _characterWallSlideGravitationalAcceleration: number = -100.0;
+    protected _characterGravitationalAccelerationUponHoldingJump: number = -108.0;
+    protected _characterNormalGravitationalAcceleration: number = -120.0;
 
     // Character State
     protected _characterHealthPoints: number;
@@ -162,8 +164,8 @@ export class Character {
         if (this.isCharacterOnWorldSurface.get(CollidableTypes.WALL))
             return this._characterWallSlideGravitationalAcceleration;
         if (this._characterInputController.isJumpActive)
-            return this._characterGravitionalAccelerationUponHoldingJump;
-        return this._characterNormalGravititationalAcceleration;
+            return this._characterGravitationalAccelerationUponHoldingJump;
+        return this._characterNormalGravitationalAcceleration;
     }
 
     // Character State
@@ -240,14 +242,19 @@ export class Character {
             x *= r / r1;
             z *= r / r1;
 
+            // Stick x drives world z and stick z drives world x, as in the original controller.
+            const direction: Vector3 = new Vector3(z, 0.0, x);
+
             if (this.isCharacterOnWorldSurface.get(CollidableTypes.GROUND)) {
                 const angle: number = Math.atan2(z, x);
 
-                this._characterOrientation = new Quaternion(Math.cos(angle / 2), 0, 0, Math.sin(angle / 2));
+                // Yaw about the vertical (y) axis: a + b i + c j + d k with j = y.
+                this._characterOrientation = new Quaternion(Math.cos(angle / 2), 0, Math.sin(angle / 2), 0);
+                this._characterRayOfView = direction.normalize();
             }
 
             this._characterVelocity = Vector3.add(this._characterVelocity,
-                Vector3.scale(this._characterRayOfView, this.horizontalMovementScaleFactor));
+                Vector3.scale(direction, this.horizontalMovementScaleFactor));
         }
 
         if (this.isCharacterOnWorldSurface.get(CollidableTypes.GROUND)) {
@@ -313,12 +320,16 @@ export class Character {
         } else if (this._characterInputController.isSprintActive && !this.isCharacterOnWorldSurface.get(CollidableTypes.GROUND)) {
             proportionalityConstant = 1.2;
         }
-        if (this._characterVelocity.length() ** 2 - this._characterVelocity.y ** 2 > (proportionalityConstant *
-            (this._characterMaximumHorizontalSpeedUponJoystickNeutral * (1.0 - this._characterInputController.normalizedHorizontalMovement.length()) +
-                this._characterMaximumHorizontalSpeedUponJoystickFullyActive * this._characterInputController.normalizedHorizontalMovement.length())) ** 2) {
-            Vector3.scale(this._characterVelocity.normalize(), proportionalityConstant *
-                (this._characterMaximumHorizontalSpeedUponJoystickNeutral * (1.0 - this._characterInputController.normalizedHorizontalMovement.length()) +
-                    this._characterMaximumHorizontalSpeedUponJoystickFullyActive * this._characterInputController.normalizedHorizontalMovement.length()));
+        const stick: number = this._characterInputController.normalizedHorizontalMovement.length();
+        const maximumHorizontalSpeed: number = proportionalityConstant *
+            (this._characterMaximumHorizontalSpeedUponJoystickNeutral * (1.0 - stick) +
+                this._characterMaximumHorizontalSpeedUponJoystickFullyActive * stick);
+        const horizontal: Vector3 = new Vector3(this._characterVelocity.x, 0.0, this._characterVelocity.z);
+        const horizontalSpeed: number = horizontal.length();
+        if (horizontalSpeed > maximumHorizontalSpeed) {
+            // Clamp only the horizontal component; vertical speed is capped separately.
+            const clamped: Vector3 = Vector3.scale(horizontal, maximumHorizontalSpeed / horizontalSpeed);
+            this._characterVelocity = new Vector3(clamped.x, this._characterVelocity.y, clamped.z);
         }
     }
 
@@ -377,7 +388,7 @@ export class Character {
             let ray: Ray = new Ray(this._characterPosition, deltaPos.normalize(), this._characterHeight / 2);
             let hit: RayPickingInfo = this._characterWorld.pickWithRay(ray,
                 (collidable: Collidable): boolean => {
-                    return this._characterWorld.collidables.indexOf(collidable) > 0;
+                    return this._characterWorld.collidables.indexOf(collidable) >= 0;
                 });
             if (hit && hit.getHitPosition() && hit.getNormalVector()) {
                 console.debug(hit, hit.getNormalVector())

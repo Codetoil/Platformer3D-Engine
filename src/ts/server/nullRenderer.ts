@@ -21,7 +21,16 @@ import {GameEngine} from "../common/gameEngine";
 import {NamespacedKey} from "../common/namespacedKey";
 
 export class NullRenderer extends Renderer {
+    public static readonly TICKS_PER_SECOND: number = 60;
+
     public constructor(game: GameEngine) {
         super(game, new NamespacedKey("platformer3d_engine", "server_renderer"));
+    }
+
+    /**
+     * The server ticks at a fixed rate, so every tick is exactly one tick long (in milliseconds).
+     */
+    public override get deltaTime(): number {
+        return 1000 / NullRenderer.TICKS_PER_SECOND;
     }
 }

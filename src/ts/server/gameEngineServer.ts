@@ -40,20 +40,32 @@ export class GameEngineServer extends GameEngine {
         })
     }
 
-    public onLoad(): Promise<void>
+    public async onLoad(): Promise<void>
     {
-        return new Promise<void>((resolve: () => void, reject: (reason?: any) => void): void => {
-            Levelpack.load().then(
-                (): void => {
-                    [Worlds.TEST].forEach((worldKey: NamespacedKey): void => {
-                        Levelpack.initializeWorld(this, worldKey).then(
-                            (world: World): void => {
-                                this.worlds.push(world);
-                            }
-                        ).catch(reject);
-                    });
-                }, reject);
-        })
+        await Levelpack.load();
+        const worlds: World[] = await Promise.all([Worlds.TEST].map((worldKey: NamespacedKey): Promise<World> =>
+            Levelpack.initializeWorld(this, worldKey)));
+        this.worlds.push(...worlds);
+    }
+
+    /**
+     * Runs the simulation at a fixed {@link NullRenderer.TICKS_PER_SECOND}, so movement doesn't depend on timer jitter.
+     */
+    public override initializeMainLoop(): void {
+        this._started = true;
+        const interval: ReturnType<typeof setInterval> = setInterval((): void => {
+            if (this.shouldStop()) {
+                clearInterval(interval);
+                console.error("Stopped game.");
+                return;
+            }
+            try {
+                this.worlds.forEach((world: World): void => world.preformTick());
+            } catch (e: unknown) {
+                console.error(e);
+                this._stopped = true;
+            }
+        }, 1000 / NullRenderer.TICKS_PER_SECOND);
     }
 
     public createWorld(namespaceKey: NamespacedKey): World {

@@ -56,7 +56,12 @@ export abstract class GameEngine {
 
     public initializeEngine(resolve: (value: GameEngine) => void, reject: (reason?: any) => void): void {
         console.info(`Starting ${this.getName()} Version ${VERSION}`)
-        this.onLoad().then(() => resolve(this), (error) => reject(error));
+        this.onLoad()
+            .then(() => this.createRenderer())
+            .then((renderer: Renderer): void => {
+                this._renderer = renderer;
+                resolve(this);
+            }, (error) => reject(error));
     }
 
     public initializeMainLoop(): void {

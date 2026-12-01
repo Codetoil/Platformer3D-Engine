@@ -27,4 +27,8 @@ export class NamespacedKey {
         this.namespace = namespace;
         this.key = key;
     }
+
+    public toString(): string {
+        return `${this.namespace}:${this.key}`;
+    }
 }

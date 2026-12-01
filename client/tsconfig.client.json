@@ -8,7 +8,8 @@
     "composite": true,
     "outDir": "dist",
     "sourceMap": true,
-    "lib": ["ES2023", "DOM", "WebWorker"]
+    "lib": ["ES2023", "DOM"],
+    "skipLibCheck": true
   },
   "include": [
     "src/ts/client/gameEngineClient.ts",
