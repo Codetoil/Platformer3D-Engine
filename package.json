@@ -11,9 +11,12 @@
     "type": "git",
     "url": "https://github.com/Codetoil/Platformer3D-Engine.git"
   },
+  "dependencies": {
+    "litlaunch-library-api": "0.2.7-tweak.6"
+  },
   "devDependencies": {
-    "typescript": "6.0.2",
-    "npm-check-updates": "20.0.0"
+    "typescript": "7.0.2",
+    "npm-check-updates": "23.1.1"
   },
   "type": "module"
 }
