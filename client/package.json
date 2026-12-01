@@ -12,12 +12,12 @@
     "url": "https://github.com/Codetoil/Platformer3D-Engine.git"
   },
   "devDependencies": {
-    "typescript": "6.0.2",
-    "npm-check-updates": "20.0.0"
+    "typescript": "7.0.2",
+    "npm-check-updates": "23.1.1"
   },
   "dependencies": {
     "platformer3d-engine-server": "..",
-    "@babylonjs/core": "9.1.0"
+    "@babylonjs/core": "9.38.0"
   },
   "type": "module"
 }
