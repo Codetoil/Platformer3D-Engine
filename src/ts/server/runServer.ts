@@ -1,4 +1,4 @@
-import {GameEngineServer} from "./gameEngineServer";
+import {GameEngineServer} from "./gameEngineServer.js";
 
 /**
  *  Platformer3D Engine, a 3D Platforming Engine built using Web Technologies.

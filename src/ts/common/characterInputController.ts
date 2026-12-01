@@ -16,7 +16,7 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Vector2} from "../math/math";
+import {Vector2} from "../math/math.js";
 
 /**
  * Controls a character.

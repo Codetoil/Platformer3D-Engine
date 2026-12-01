@@ -15,8 +15,8 @@
  *  You should have received a copy of the GNU Affero General Public License
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-import {NamespacedKey} from "./namespacedKey";
-import {Character} from "./character"
+import {NamespacedKey} from "./namespacedKey.js";
+import {Character} from "./character.js"
 
 /**
  * A slot in a {@link Character.characterInventory}

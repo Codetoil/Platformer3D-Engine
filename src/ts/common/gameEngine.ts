@@ -16,10 +16,10 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {World} from "./world";
-import {VERSION} from "./version";
-import {NamespacedKey} from "./namespacedKey";
-import {Renderer} from "./renderer";
+import {World} from "./world.js";
+import {VERSION} from "./version.js";
+import {NamespacedKey} from "./namespacedKey.js";
+import {Renderer} from "./renderer.js";
 
 /**
  * Base class for the Game Engine

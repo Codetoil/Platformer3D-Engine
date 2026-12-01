@@ -16,7 +16,7 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {NamespacedKey} from "./namespacedKey";
+import {NamespacedKey} from "./namespacedKey.js";
 
 /**
  * A type of {@link Collidable}

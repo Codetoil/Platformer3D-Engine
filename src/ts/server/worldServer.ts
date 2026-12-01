@@ -16,7 +16,7 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {World} from "../common/world";
+import {World} from "../common/world.js";
 
 export class WorldServer extends World {
 

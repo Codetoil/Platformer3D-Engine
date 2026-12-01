@@ -5,6 +5,7 @@
   "description": "The server component of a 3D Platforming Engine built using Web Technologies.",
   "scripts": {
     "build-server": "tsc -p tsconfig.server.json",
+    "start-server": "npm run build-server && cd run && node ../dist/src/ts/server/runServer.js",
     "update": "npm-check-updates -u"
   },
   "repository": {

@@ -16,9 +16,9 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {Renderer} from "../common/renderer";
-import {GameEngine} from "../common/gameEngine";
-import {NamespacedKey} from "../common/namespacedKey";
+import {Renderer} from "../common/renderer.js";
+import {GameEngine} from "../common/gameEngine.js";
+import {NamespacedKey} from "../common/namespacedKey.js";
 
 export class NullRenderer extends Renderer {
     public static readonly TICKS_PER_SECOND: number = 60;

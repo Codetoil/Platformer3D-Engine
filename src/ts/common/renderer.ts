@@ -15,8 +15,8 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-import {GameEngine} from "./gameEngine";
-import {NamespacedKey} from "./namespacedKey";
+import {GameEngine} from "./gameEngine.js";
+import {NamespacedKey} from "./namespacedKey.js";
 
 export abstract class Renderer {
     protected _gameEngine: GameEngine;

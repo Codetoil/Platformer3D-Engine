@@ -16,11 +16,11 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 // TODO Dynamically load information instead of hardcoding
-import {NamespacedKey} from "../common/namespacedKey";
-import {MoveLevel} from "../common/move";
-import {Collidable, CollidableCategory} from "../common/collidable";
-import {GameEngine} from "../common/gameEngine";
-import {World} from "../common/world";
+import {NamespacedKey} from "../common/namespacedKey.js";
+import {MoveLevel} from "../common/move.js";
+import {Collidable, CollidableCategory} from "../common/collidable.js";
+import {GameEngine} from "../common/gameEngine.js";
+import {World} from "../common/world.js";
 
 export class MoveLevels {
     public static readonly REGULAR: MoveLevel = new MoveLevel(new NamespacedKey("game3d", "regular"));

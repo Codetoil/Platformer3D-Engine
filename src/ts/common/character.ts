@@ -16,14 +16,14 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {CharacterInputController} from "./characterInputController";
-import {World} from "./world";
-import {Collidable, CollidableCategory} from "./collidable";
-import {CollidableTypes} from "../levelpack/levelpack";
-import {Skill} from "./skill";
-import {Item} from "./item";
-import {InventorySlot} from "./inventory";
-import {Quaternion, Ray, RayPickingInfo, Vector3} from "../math/math";
+import {CharacterInputController} from "./characterInputController.js";
+import {World} from "./world.js";
+import {Collidable, CollidableCategory} from "./collidable.js";
+import {CollidableTypes} from "../levelpack/levelpack.js";
+import {Skill} from "./skill.js";
+import {Item} from "./item.js";
+import {InventorySlot} from "./inventory.js";
+import {Quaternion, Ray, RayPickingInfo, Vector3} from "../math/math.js";
 
 /**
  * A character in the game world. Can be an Ally, an Enemy, or both. Can be a Player or an NPC.

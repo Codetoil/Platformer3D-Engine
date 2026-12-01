@@ -16,13 +16,13 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {GameEngine} from "../common/gameEngine";
-import {Levelpack, Worlds} from "../levelpack/levelpack";
-import {World} from "../common/world";
-import {NamespacedKey} from "../common/namespacedKey";
-import {WorldServer} from "./worldServer";
-import {Renderer} from "../common/renderer";
-import {NullRenderer} from "./nullRenderer";
+import {GameEngine} from "../common/gameEngine.js";
+import {Levelpack, Worlds} from "../levelpack/levelpack.js";
+import {World} from "../common/world.js";
+import {NamespacedKey} from "../common/namespacedKey.js";
+import {WorldServer} from "./worldServer.js";
+import {Renderer} from "../common/renderer.js";
+import {NullRenderer} from "./nullRenderer.js";
 
 export class GameEngineServer extends GameEngine {
     public readonly ready: Promise<GameEngine> = new Promise((resolve: (gameEngine: GameEngine) => void, reject: (reason?: any) => void): void  => {

@@ -16,11 +16,11 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import {GameEngine} from "./gameEngine";
-import {Collidable} from "./collidable";
-import {NamespacedKey} from "./namespacedKey";
-import {Character} from "./character";
-import {Ray, RayPickingInfo} from "../math/math";
+import {GameEngine} from "./gameEngine.js";
+import {Collidable} from "./collidable.js";
+import {NamespacedKey} from "./namespacedKey.js";
+import {Character} from "./character.js";
+import {Ray, RayPickingInfo} from "../math/math.js";
 
 export abstract class World {
     protected _gameEngine: GameEngine;

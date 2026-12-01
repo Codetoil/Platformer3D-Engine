@@ -15,7 +15,7 @@
  *  You should have received a copy of the GNU Affero General Public License
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
-import {NamespacedKey} from "./namespacedKey";
+import {NamespacedKey} from "./namespacedKey.js";
 
 export class MoveLevel {
     public readonly key: NamespacedKey;
