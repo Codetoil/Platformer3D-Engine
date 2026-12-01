@@ -19,7 +19,6 @@
 import {CharacterInputController} from "./characterInputController.js";
 import {World} from "./world.js";
 import {Collidable, CollidableCategory} from "./collidable.js";
-import {CollidableTypes} from "../levelpack/levelpack.js";
 import {Skill} from "./skill.js";
 import {Item} from "./item.js";
 import {InventorySlot} from "./inventory.js";

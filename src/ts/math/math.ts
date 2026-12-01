@@ -16,57 +16,6 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-export abstract class MagmaType<M extends Magma<M>> {
-    public add(element1: M, element2: M): M {
-        if (element1.constructor == element2.constructor)
-            return element1.add(element2);
-        else
-            throw new Error(`Invalid arguments ${element1} and ${element2}`);
-    }
-
-    public abstract unit(): M | undefined;
-
-    public leftSubtract(element1: M | undefined, element2: M | undefined): M | undefined {
-        if (!!element1 && !!element2 && element1.constructor == element2.constructor && !!(element1 as unknown as QuasiGroup<any>).leftSubtract)
-            return (element1 as unknown as QuasiGroup<any>).leftSubtract(element2);
-        else
-            throw new Error(`Invalid arguments ${element1} and ${element2}`);
-    }
-
-    public rightSubtract(element1: M | undefined, element2: M | undefined): M | undefined {
-        if (!!element1 && !!element2 && element1.constructor == element2.constructor && !!(element1 as unknown as QuasiGroup<any>).rightSubtract)
-            return (element1 as unknown as (Magma<M> & { rightSubtract(other: M): M })).rightSubtract(element2);
-        else
-            throw new Error(`Invalid arguments ${element1} and ${element2}`);
-    }
-}
-
-export interface Magma<M extends Magma<M>> {
-    add(other: M): M;
-}
-
-export interface UnitalMagma<UM extends UnitalMagma<UM>> extends Magma<UM> {
-}
-
-export interface QuasiGroup<QG extends QuasiGroup<QG>> extends Magma<QG> {
-    leftSubtract(other: QG): QG;
-    rightSubtract(other: QG): QG;
-}
-
-export interface Loop<L extends Loop<L>> extends UnitalMagma<L>, QuasiGroup<L> {
-}
-
-export interface SemiGroup<SG extends SemiGroup<SG>> extends Magma<SG> {
-}
-
-export interface Monoid<Mn extends Monoid<Mn>> extends SemiGroup<Mn>, UnitalMagma<Mn> {
-}
-
-export interface Group<G extends Group<G>> extends Loop<G>, Monoid<G> {
-}
-
-
-
 export class Vector3 {
     private readonly _x: number = 0;
     private readonly _y: number = 0;

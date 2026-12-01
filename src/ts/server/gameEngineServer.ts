@@ -17,7 +17,7 @@
  */
 
 import {GameEngine} from "../common/gameEngine.js";
-import {Levelpack, Worlds} from "../levelpack/levelpack.js";
+import {Levelpack} from "../levelpack/levelpack.js";
 import {World} from "../common/world.js";
 import {NamespacedKey} from "../common/namespacedKey.js";
 import {WorldServer} from "./worldServer.js";
@@ -42,9 +42,8 @@ export class GameEngineServer extends GameEngine {
 
     public async onLoad(): Promise<void>
     {
-        await Levelpack.load();
-        const worlds: World[] = await Promise.all([Worlds.TEST].map((worldKey: NamespacedKey): Promise<World> =>
-            Levelpack.initializeWorld(this, worldKey)));
+        let levelpack: Levelpack = await Levelpack.load(this);
+        const worlds: World[] = await Promise.all(levelpack.worlds.map(levelpack.initializeWorld));
         this.worlds.push(...worlds);
     }
 
